@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zheyu Zhang</title>
+<meta name="description" content="Zheyu Zhang, PhD candidate in Computer Science and Engineering at the University of Michigan. Research on how to choose experiments when only a few can be run and prior knowledge is imperfect.">
+<link rel="canonical" href="https://howiii.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Zheyu Zhang">
+<meta property="og:description" content="PhD candidate, Computer Science and Engineering, University of Michigan. Experimental design, causal learning and perturbation models.">
+<meta property="og:url" content="https://howiii.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/STIXTwoText-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Zheyu Zhang",
+  "jobTitle": "PhD candidate",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of Michigan"
+  },
+  "url": "https://howiii.github.io/",
+  "email": "mailto:zheyuz@umich.edu",
+  "sameAs": ["https://github.com/HowIII"]
+}
+</script>
+</head>
+<body>
+<div class="page">
+
+<header class="intro">
+  <div class="intro-text">
+    <h1>Zheyu Zhang</h1>
+    <p class="role">PhD candidate, Computer Science and Engineering, University of Michigan</p>
+    <p>I study how to choose experiments when only a few can be run and prior knowledge is imperfect. My work combines Bayesian experimental design, causal inference and models that predict how cells respond to genetic perturbations. I am advised by Jie&nbsp;Liu.</p>
+    <p>I expect to graduate in June 2027 and am looking for full-time research positions.</p>
+    <ul class="links">
+      <li><a href="mailto:zheyuz@umich.edu">zheyuz@umich.edu</a></li>
+      <li><a href="https://github.com/HowIII">GitHub</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<section aria-labelledby="news-h">
+  <h2 id="news-h">News</h2>
+  <dl class="news">
+    <div>
+      <dt>Dec 2026</dt>
+      <dd>Poster at NeurIPS 2026, Atlanta: <a href="#pub-neurips">the low-rank decoder paper</a>, Poster Session 4, Hall C1, Thursday December 10, 4:30 to 7:30 PM.</dd>
+    </div>
+    <div>
+      <dt>Nov 2026</dt>
+      <dd><a href="#pub-kdd">The few-shot adaptation audit</a> was accepted at KDD 2027, in the AI for Sciences track.</dd>
+    </div>
+  </dl>
+</section>
+
+<section aria-labelledby="research-h">
+  <h2 id="research-h">Research</h2>
+  <div class="prose">
+    <p>A cell has about twenty thousand genes, and CRISPR can turn down any one of them. For a given goal, such as raising the expression of one gene, the hard part is knowing which gene to perturb. Data from unperturbed cells cannot settle it, because a correlation between a gene and the outcome fits several causal graphs. An experiment can, but one round takes weeks, and any budget covers a small fraction of the candidates.</p>
+    <p>A policy that chooses experiments in rounds has to learn from many trials, and trials in the lab cost too much to train on. So the policy is trained in a simulator that returns outcomes in place of the cell. My thesis has three parts, and they differ in what the simulator is.</p>
+    <dl class="parts">
+      <div>
+        <dt>Design with a causal model</dt>
+        <dd>When a family of causal models is given, a model sampled from the prior can simulate any intervention, and a policy can be trained in those simulations.</dd>
+      </div>
+      <div>
+        <dt>Design with a learned model</dt>
+        <dd>For a real cell no causal model is given, so the simulator would be a perturbation predictor learned from data. We test whether current predictors keep what differs between perturbations, and find that they are reliable only near their training data.</dd>
+      </div>
+      <div>
+        <dt>Design with measured outcomes</dt>
+        <dd>Published screens have measured thousands of gene knockdowns. We replay those measurements as the environment and train a language-model agent that chooses knockdowns for a goal, sees what the screen measured, and chooses again. This part is in progress.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section id="publications" aria-labelledby="pubs-h">
+  <h2 id="pubs-h">Publications</h2>
+
+  <h3 class="group">Thesis papers</h3>
+  <ol class="pubs figured">
+    <li id="pub-kdd">
+      <img src="images/fewshot-audit.png" width="520" height="274" alt="Schematic of the audit: the few-shot examples measured in a new cell line are reassigned to the wrong perturbations." loading="lazy">
+      <div>
+        <p class="title">Few-shot adaptation gain cannot by itself identify perturbation-specific transfer: a correspondence-breaking audit</p>
+        <p class="authors"><span class="me">Zheyu Zhang</span>, Yuanhao Huang, Jie Liu</p>
+        <p class="meta"><span>KDD 2027, AI for Sciences track</span></p>
+        <p class="summary">An audit that shuffles which perturbation each few-shot example belongs to. Most of the adaptation gain remains after shuffling, so the gain does not by itself show that perturbation-specific information transferred.</p>
+      </div>
+    </li>
+    <li id="pub-neurips">
+      <img src="images/lowrank-decoder.png" width="520" height="395" alt="Scatter plot: prediction accuracy for held-out perturbations falls as the distance to the nearest training response grows, for three cell encoders." loading="lazy">
+      <div>
+        <p class="title">A low-rank decoder bottleneck bounds reliability in foundation-model perturbation prediction</p>
+        <p class="authors"><span class="me">Zheyu Zhang</span>, Yuanhao Huang, Fan Feng, Jie Liu</p>
+        <p class="meta"><span>NeurIPS 2026</span><a href="https://arxiv.org/abs/2611.05849">arXiv</a><a href="https://github.com/HowIII/lowrank-decoder-reliability">Code</a><a href="https://neurips.cc/virtual/2026/poster/154415">Poster</a></p>
+        <p class="summary">The first attention layer of the STATE decoder has a low-rank output, and accuracy falls with the distance from a perturbation’s response to the training responses. The same distance, computed from the prediction, gives a confidence score before the experiment.</p>
+      </div>
+    </li>
+    <li id="pub-tmlr">
+      <img src="images/gocbed.png" width="520" height="277" alt="Diagram of GO-CBED training: a causal model sampled from the prior serves as the simulator for a transformer policy, and a posterior network scores what the experiments revealed about the goal." loading="lazy">
+      <div>
+        <p class="title">Goal-oriented sequential Bayesian experimental design for causal learning</p>
+        <p class="authors"><span class="me">Zheyu Zhang</span>, Jiayuan Dong, Jie Liu, Xun Huan</p>
+        <p class="meta"><span>TMLR 2026</span><a href="https://arxiv.org/abs/2507.07359">arXiv</a><a href="https://github.com/HowIII/gocbed">Code</a></p>
+        <p class="summary">GO-CBED trains a transformer policy in simulation to choose the experiments that are most informative about one causal quantity the scientist asks about, over the whole sequence of experiments.</p>
+      </div>
+    </li>
+  </ol>
+
+  <h3 class="group">Other papers</h3>
+  <ol class="pubs">
+    <li>
+      <p class="title">The emerging role of generative AI in functional genomics</p>
+      <p class="authors">Co-first author</p>
+      <p class="meta"><span><i>Nature Genetics</i>, accepted</span></p>
+    </li>
+    <li>
+      <p class="title">Developing a general AI model for integrating diverse genomic modalities and comprehensive genomic knowledge</p>
+      <p class="authors">Co-author</p>
+      <p class="meta"><span><i>Nucleic Acids Research</i>, 2025</span><a href="https://doi.org/10.1093/nar/gkaf1269">Paper</a></p>
+    </li>
+  </ol>
+</section>
+
+</main>
+
+<footer>
+  <p class="meta">Updated December 2026</p>
+</footer>
+
+</div>
+</body>
+</html>

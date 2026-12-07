@@ -1,9 +1,5 @@
-*.swp
-~*
-*~
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
-_notebooks/.ipynb_checkpoints
+# Working notes and design records stay local; this repository is served publicly.
+PRODUCT.md
+DESIGN.md
+.impeccable/
+.claude/
