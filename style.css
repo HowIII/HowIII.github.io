@@ -65,10 +65,7 @@ h3 {
   margin: 26px 0 10px;
 }
 
-/* News */
-.news { list-style: none; padding: 0; margin: 0; }
-.news li { margin-bottom: 4px; }
-.news .date { display: inline-block; width: 78px; font-weight: 700; }
+.refs { display: block; margin-top: 2px; font-size: 14px; color: var(--soft); }
 
 /* Publications with a figure */
 .pub {

@@ -20,8 +20,7 @@
 <header class="intro">
   <div class="intro-text">
     <h1>Zheyu Zhang</h1>
-    <p>I am a PhD candidate in Computer Science and Engineering at the <a href="https://umich.edu/">University of Michigan</a>, advised by Jie Liu. I work on experimental design, causal inference, and machine learning for biology. My current project trains LLM agents to choose perturbation experiments.</p>
-    <p>Before my PhD, I received an M.S.E. in Computer Science and Engineering from Michigan and a B.S. in Statistics from The Chinese University of Hong Kong, Shenzhen. In summer 2026 I was a research scientist intern at ByteDance.</p>
+    <p>I am a PhD candidate in Computer Science and Engineering at the <a href="https://umich.edu/">University of Michigan</a>, advised by Jie Liu. Before my PhD, I received an M.S.E. in Computer Science and Engineering from Michigan and a B.S. in Statistics from The Chinese University of Hong Kong, Shenzhen. In summer 2026 I was a research scientist intern at ByteDance, working on rubric-based RL: deriving interpretable rubrics from user behavior and using them as rewards for RL post-training.</p>
     <p>I expect to graduate in June 2027 and am looking for full-time research positions.</p>
     <p class="links">
       <a href="mailto:zheyuz@umich.edu">Email</a> &nbsp;/&nbsp;
@@ -34,17 +33,12 @@
 </header>
 
 <section>
-  <h2>News</h2>
-  <ul class="news">
-    <li><span class="date">Dec 2026</span> Presenting our <a href="#pub-neurips">NeurIPS 2026 paper</a> in Atlanta.</li>
-    <li><span class="date">Nov 2026</span> <a href="#pub-kdd">Few-shot adaptation audit</a> accepted at KDD 2027.</li>
-    <li><span class="date">May 2026</span> Started a research scientist internship at ByteDance.</li>
-  </ul>
-</section>
-
-<section>
   <h2>Research</h2>
-  <p>I am interested in how to choose experiments when only a few can be run. My thesis covers three settings: designing experiments under an assumed causal model, testing whether learned perturbation models can stand in for real experiments, and training LLM agents that choose experiments from measured outcomes.</p>
+  <p>I build agents that learn to run experiments. The agent picks an experiment, sees the result, and decides what to try next. My work is on training this loop and on checking what the trained models actually rely on. My main application is genetic perturbation experiments in biology.</p>
+  <p><strong>Experimental design.</strong> I train policies in simulation to choose the interventions most informative about a causal question, and post-train LLM agents with RL to choose gene knockdowns from measured outcomes.
+  <span class="refs"><a href="#pub-tmlr">GO-CBED (TMLR 2026)</a> &middot; LLM agents for perturbation experiments (in progress)</span></p>
+  <p><strong>Auditing what models learn.</strong> I test whether foundation models capture what their benchmark scores suggest. Single-cell perturbation models mostly predict a response shared by all perturbations, and I build diagnostics that tell when their predictions can be trusted.
+  <span class="refs"><a href="#pub-neurips">Low-rank decoder (NeurIPS 2026)</a> &middot; <a href="#pub-kdd">Few-shot audit (KDD 2027)</a></span></p>
 </section>
 
 <section id="publications">
