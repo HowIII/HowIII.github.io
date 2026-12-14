@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zheyu Zhang</title>
-<meta name="description" content="Zheyu Zhang, PhD candidate in Computer Science and Engineering at the University of Michigan. Experimental design, causal inference, and machine learning for biology.">
+<meta name="description" content="Zheyu Zhang, PhD candidate in Computer Science and Engineering at the University of Michigan. Sequential decision-making, experimental design, reward learning, and auditing foundation models.">
 <link rel="canonical" href="https://howiii.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Zheyu Zhang">
-<meta property="og:description" content="PhD candidate, Computer Science and Engineering, University of Michigan. Experimental design, causal inference, and machine learning for biology.">
+<meta property="og:description" content="PhD candidate in CSE at the University of Michigan. Sequential decision-making, experimental design, reward learning, and auditing foundation models.">
 <meta property="og:url" content="https://howiii.github.io/">
 <meta property="og:image" content="https://howiii.github.io/images/zheyu-zhang.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -20,8 +20,8 @@
 <header class="intro">
   <div class="intro-text">
     <h1>Zheyu Zhang</h1>
-    <p>I am a PhD candidate in Computer Science and Engineering at the <a href="https://umich.edu/">University of Michigan</a>, advised by Jie Liu. Before my PhD, I received an M.S.E. in Computer Science and Engineering from Michigan and a B.S. in Statistics from The Chinese University of Hong Kong, Shenzhen. In summer 2026 I was a research scientist intern at ByteDance, working on rubric-based RL: deriving interpretable rubrics from user behavior and using them as rewards for RL post-training.</p>
-    <p>I expect to graduate in June 2027 and am looking for full-time research positions.</p>
+    <p>I am a PhD candidate in Computer Science and Engineering at the <a href="https://umich.edu/">University of Michigan</a>, advised by <a href="https://jieliu6.github.io/">Jie Liu</a>. Before my PhD, I received an M.S.E. in Computer Science and Engineering from Michigan and a B.S. in Statistics from The Chinese University of Hong Kong, Shenzhen. In summer 2026, I was a research scientist intern at ByteDance, working on rubric-based RL post-training by drawing on multimodal and VLM interpretability signals to train generative reward models from user behavior.</p>
+    <p class="job-callout"><strong>Job market:</strong> I expect to graduate in <strong>June 2027</strong> and am looking for full-time research scientist positions in sequential decision-making, RL post-training, LLM agents, and machine learning for science.</p>
     <p class="links">
       <a href="mailto:zheyuz@umich.edu">Email</a> &nbsp;/&nbsp;
       <a href="cv.pdf">CV</a> &nbsp;/&nbsp;
@@ -34,24 +34,29 @@
 
 <section>
   <h2>Research</h2>
-  <p>I build agents that learn to run experiments. The agent picks an experiment, sees the result, and decides what to try next. My work is on training this loop and on checking what the trained models actually rely on. My main application is genetic perturbation experiments in biology.</p>
-  <p><strong>Experimental design.</strong> I train policies in simulation to choose the interventions most informative about a causal question, and post-train LLM agents with RL to choose gene knockdowns from measured outcomes.
-  <span class="refs"><a href="#pub-tmlr">GO-CBED (TMLR 2026)</a> &middot; LLM agents for perturbation experiments (in progress)</span></p>
-  <p><strong>Auditing what models learn.</strong> I test whether foundation models capture what their benchmark scores suggest. Single-cell perturbation models mostly predict a response shared by all perturbations, and I build diagnostics that tell when their predictions can be trusted.
-  <span class="refs"><a href="#pub-neurips">Low-rank decoder (NeurIPS 2026)</a> &middot; <a href="#pub-kdd">Few-shot audit (KDD 2027)</a></span></p>
+  <p>I study <strong>sequential decision-making under imperfect models</strong>: how to choose informative experiments, construct reliable learning signals from noisy feedback, and verify what learned models actually capture. My work spans language-model training and functional genomics across three connected problems:</p>
+
+  <p class="pillar"><strong>Designing experiments from feedback.</strong> When experiments are batched and costly, a policy must plan ahead and adapt its next choices to measured outcomes. I develop amortized policies that maximize variational information gain on user-specified causal queries, and train code-executing language models with multi-turn RL to design sequential CRISPR screens from measured outcomes.
+  <span class="refs"><a href="#pub-tmlr">GO-CBED (TMLR 2026)</a> &middot; Multi-round perturbation experiment design (in progress)</span></p>
+
+  <p class="pillar"><strong>Learning rewards from noisy outcomes.</strong> Multi-step policy optimization fails when a scalar reward rewards shortcuts or assigns uniform credit across steps. At ByteDance, I built an automated rubric-discovery loop and RL-trained generative reward models that induce item-specific scoring criteria from behavioral outcomes and internal representations. I also study how agents maintain and update hierarchical memory over long horizons.
+  <span class="refs">Generative rubric reward models (ByteDance) &middot; <a href="#pub-layermem">LayerMem (under review)</a></span></p>
+
+  <p class="pillar"><strong>Auditing what models learn.</strong> High aggregate benchmark scores often hide failure on decision-critical signals. In single-cell genomics, I show that perturbation foundation models mostly predict a baseline shift shared across perturbations rather than intervention-specific effects, and I build geometric diagnostics and label-shuffling audits that flag unreliable predictions before an experiment is run.
+  <span class="refs"><a href="#pub-neurips">Low-rank decoder bottleneck (NeurIPS 2026)</a> &middot; <a href="#pub-kdd">Correspondence-breaking audit (KDD 2027)</a> &middot; <a href="#pub-natgen">Generative AI in functional genomics (Nature Genetics)</a></span></p>
 </section>
 
 <section id="publications">
-  <h2>Publications</h2>
+  <h2>Selected Publications</h2>
 
   <div class="pub" id="pub-neurips">
     <img src="images/lowrank-decoder.png" width="520" height="395" alt="Prediction accuracy falls as the distance to the nearest training response grows" loading="lazy">
     <div>
       <a class="title" href="https://arxiv.org/abs/2611.05849">A low-rank decoder bottleneck bounds reliability in foundation-model perturbation prediction</a><br>
       <strong>Zheyu Zhang</strong>, Yuanhao Huang, Fan Feng, Jie Liu<br>
-      <em>NeurIPS</em>, 2026<br>
+      <span class="venue">NeurIPS</span>, 2026<br>
       <a href="https://arxiv.org/abs/2611.05849">arXiv</a> / <a href="https://github.com/HowIII/lowrank-decoder-reliability">code</a> / <a href="https://neurips.cc/virtual/2026/poster/154415">poster</a>
-      <p>The STATE decoder has a rank-1 bottleneck, and accuracy falls with distance from the training responses. That distance gives a confidence score before the experiment is run.</p>
+      <p>Single-cell perturbation foundation models such as STATE exhibit an effective rank-1 decoder bottleneck that limits perturbation-specific resolution. Distance from the training response manifold gives a pre-experiment confidence score that flags unreliable predictions on unseen perturbations.</p>
     </div>
   </div>
 
@@ -60,8 +65,8 @@
     <div>
       <span class="title">Few-shot adaptation gain cannot by itself identify perturbation-specific transfer: a correspondence-breaking audit</span><br>
       <strong>Zheyu Zhang</strong>, Yuanhao Huang, Jie Liu<br>
-      <em>KDD</em>, 2027<br>
-      <p>Shuffling which perturbation each few-shot example belongs to leaves most of the adaptation gain in place.</p>
+      <span class="venue">KDD</span>, 2027<br>
+      <p>Standard cross-cell-line evaluation conflates shared baseline calibration with true intervention transfer. Randomly shuffling perturbation labels across few-shot support examples leaves most of the apparent adaptation gain intact.</p>
     </div>
   </div>
 
@@ -70,18 +75,18 @@
     <div>
       <a class="title" href="https://arxiv.org/abs/2507.07359">Goal-oriented sequential Bayesian experimental design for causal learning</a><br>
       <strong>Zheyu Zhang</strong>, Jiayuan Dong, Jie Liu, Xun Huan<br>
-      <em>TMLR</em>, 2026<br>
+      <span class="venue">TMLR</span>, 2026<br>
       <a href="https://arxiv.org/abs/2507.07359">arXiv</a> / <a href="https://github.com/HowIII/gocbed">code</a>
-      <p>A transformer policy, trained in simulation, chooses the interventions most informative about a causal quantity the user specifies.</p>
+      <p>Jointly amortizing a transformer design policy and a normalizing-flow variational posterior enables real-time, non-myopic intervention planning targeted at user-specified causal queries rather than full graph recovery.</p>
     </div>
   </div>
 
-  <h3>Other papers</h3>
+  <h3>Collaborative Publications &amp; Preprints</h3>
   <ul class="others">
-    <li><span class="title">The emerging role of generative AI in functional genomics</span><br>
+    <li id="pub-natgen"><span class="title">The emerging role of generative AI in functional genomics</span><br>
       Hufeng Zhou*, Sidharth Raghavan*, Sarthak Tiwari*, Zhiyuan Chu*, Karthik Guruvayurappan*, Revathy Venukuttan*, Ellie Haber*, Ann Le*, Zhaowei Han*, <strong>Zheyu Zhang*</strong>, Ayan Paul*, Yichun He, Rithvik Katikaneni, Daofeng Li, Xihao Li, Shane Liu, Xingxin Pan, Vineet Verma, Yang Yang, Yang Zhang, Junhao Zhu, Thomas Norman, Shannon Clarke, Mark Gerstein, C. David Page, Predrag Radivojac, Nidhi Sahni, The CAMP Working Group of the IGVF Consortium, Jie Liu, Jian Ma, Xihong Lin, S. Stephen Yi, Kushal K. Dey, William H. Majoros<br>
-      <em>Nature Genetics</em>, accepted &nbsp;(* equal contribution)</li>
-    <li><span class="title">LayerMem: Query-adaptive hierarchical memory via sleep-time updates</span><br>
+      <span class="venue">Nature Genetics</span>, accepted &nbsp;(* equal contribution)</li>
+    <li id="pub-layermem"><span class="title">LayerMem: Query-adaptive hierarchical memory via sleep-time updates</span><br>
       Lingxiao Guan, Yuanhao Huang, <strong>Zheyu Zhang</strong>, Jie Liu<br>
       Under review</li>
     <li><a class="title" href="https://doi.org/10.64898/2026.10.28.762297">A single-cell multimodal foundation model enables cross modality analysis between transcriptome and chromatin</a><br>
@@ -92,14 +97,15 @@
       <em>bioRxiv</em>, 2026</li>
     <li><a class="title" href="https://doi.org/10.1093/nar/gkaf1269">Developing a general AI model for integrating diverse genomic modalities and comprehensive genomic knowledge</a><br>
       Zhenhao Zhang, Xinyu Bao, Linghua Jiang, Xin Luo, <strong>Zheyu Zhang</strong>, Jing Yin, Meiqi Zhao, Yichun Wang, Annelise Comai, Joerg Waldhaus, Anders S. Hansen, Wenbo Li, Jie Liu<br>
-      <em>Nucleic Acids Research</em>, 2025</li>
+      <span class="venue">Nucleic Acids Research</span>, 2025</li>
   </ul>
 </section>
 
 <section>
-  <h2>Teaching</h2>
+  <h2>Teaching &amp; Service</h2>
   <p>Graduate Student Instructor, CSE 598 Causality and Machine Learning, Fall 2024<br>
-  Guest Lecturer, EECS 598 / BIOINF 593, Fall 2023 and Fall 2025</p>
+  Guest Lecturer, EECS 598 / BIOINF 593, Fall 2023 and Fall 2025<br>
+  Reviewer: NeurIPS (2022&ndash;2026), ICML (2023&ndash;2026), ICLR (2024&ndash;2026), AISTATS (2024&ndash;2026), AAAI (2025&ndash;2026)</p>
 </section>
 
 <footer>Last updated December 2026. Layout adapted from <a href="https://jonbarron.info/">Jon Barron's website</a>.</footer>
